@@ -104,7 +104,7 @@ const Dashboard = () => {
 
     const fetchScans = async () => {
         try {
-            const res = await axios.get('http://localhost:5000/api/scans', {
+            const res = await axios.get('https://final-year-21zo.onrender.com/api/scans', {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setScans(res.data.data);
@@ -118,7 +118,7 @@ const Dashboard = () => {
         if (!target) return;
         setLoading(true);
         try {
-            await axios.post('http://localhost:5000/api/scans', { target }, {
+            await axios.post('https://final-year-21zo.onrender.com/api/scans', { target }, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setTarget('');
