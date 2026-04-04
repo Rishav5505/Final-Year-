@@ -104,7 +104,12 @@ const Dashboard = () => {
 
     const fetchScans = async () => {
         try {
-            const res = await axios.get('https://final-year-21zo.onrender.com/api/scans', {
+            // Using local port 5000 as configured in backend .env
+            const apiUrl = window.location.hostname === 'localhost' 
+                ? 'http://localhost:5000/api/scans' 
+                : 'https://final-year-21zo.onrender.com/api/scans';
+
+            const res = await axios.get(apiUrl, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setScans(res.data.data);
@@ -118,7 +123,12 @@ const Dashboard = () => {
         if (!target) return;
         setLoading(true);
         try {
-            await axios.post('https://final-year-21zo.onrender.com/api/scans', { target }, {
+            // Using local port 5000 as configured in backend .env
+            const apiUrl = window.location.hostname === 'localhost' 
+                ? 'http://localhost:5000/api/scans' 
+                : 'https://final-year-21zo.onrender.com/api/scans';
+
+            await axios.post(apiUrl, { target }, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setTarget('');
@@ -764,22 +774,22 @@ const Dashboard = () => {
 
             {/* Mobile Native App Navigation */}
             <div className="lg:hidden fixed bottom-0 left-0 w-full bg-[#030303]/95 backdrop-blur-2xl border-t border-white/5 flex justify-around items-center p-2 pb-3 md:pb-6 z-50">
-                <button 
-                    onClick={() => { setMobileTab('scan'); setActiveScan(null); }} 
+                <button
+                    onClick={() => { setMobileTab('scan'); setActiveScan(null); }}
                     className={`flex flex-col items-center gap-1 transition-colors p-1.5 ${mobileTab === 'scan' ? 'text-cyan-400' : 'text-gray-500 hover:text-gray-400'}`}
                 >
                     <Search className={`w-5 h-5 ${mobileTab === 'scan' ? 'drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]' : ''}`} />
                     <span className="text-[9px] font-black uppercase tracking-widest mt-1">Scan Target</span>
                 </button>
-                <button 
-                    onClick={() => setMobileTab('intel')} 
+                <button
+                    onClick={() => setMobileTab('intel')}
                     className={`flex flex-col items-center gap-1 transition-colors p-1.5 ${mobileTab === 'intel' ? 'text-purple-400' : 'text-gray-500 hover:text-gray-400'}`}
                 >
                     <Activity className={`w-5 h-5 ${mobileTab === 'intel' ? 'drop-shadow-[0_0_8px_rgba(168,85,247,0.5)]' : ''}`} />
                     <span className="text-[9px] font-black uppercase tracking-widest mt-1">Intel Ticker</span>
                 </button>
-                <button 
-                    onClick={() => setMobileTab('logs')} 
+                <button
+                    onClick={() => setMobileTab('logs')}
                     className={`flex flex-col items-center gap-1 transition-colors p-1.5 ${mobileTab === 'logs' ? 'text-green-500' : 'text-gray-500 hover:text-gray-400'}`}
                 >
                     <Clock className={`w-5 h-5 ${mobileTab === 'logs' ? 'drop-shadow-[0_0_8px_rgba(34,197,94,0.5)]' : ''}`} />

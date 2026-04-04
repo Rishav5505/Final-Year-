@@ -34,12 +34,12 @@ exports.runScan = async (req, res) => {
 
         /**
          * 2. Execute Nmap Security Tool
-         * -Pn: Treats host as online (skips Ping check). Essential for scanning websites behind Ping-blocking firewalls.
+         * -Pn: Treats host as online (skips Ping check).
+         * -sT: TCP Connect Scan (essential for Docker/Cloud environments that block raw sockets).
          * -F: Fast mode (top 100 ports).
          * -T4 --max-retries 1: Aggressive but stable timing.
-         * We removed -sV (version detection) because it takes too long on live websites and causes infinite hangs during demos.
          */
-        const command = `nmap -Pn -F -T4 --max-retries 1 ${target}`;
+        const command = `nmap -sT -Pn -F -T4 --max-retries 1 ${target}`;
 
         exec(command, async (error, stdout, stderr) => {
             let status = 'completed';

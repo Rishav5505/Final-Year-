@@ -15,7 +15,12 @@ const Login = () => {
         setError('');
 
         try {
-            const res = await axios.post('https://final-year-21zo.onrender.com/api/auth/login', {
+            // Using local port 5000 as configured in backend .env
+            const apiUrl = window.location.hostname === 'localhost' 
+                ? 'http://localhost:5000/api/auth/login' 
+                : 'https://final-year-21zo.onrender.com/api/auth/login';
+
+            const res = await axios.post(apiUrl, {
                 email,
                 password,
             });
